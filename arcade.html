@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>Arcade Club</title></head>
+<body style="background:#0b0d12;color:white;font-family:sans-serif;padding:20px;max-width:950px;margin:auto">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<h2>ARCADE <span style="color:#f2c76b">CLUB</span></h2>
+<div>
+<span id="welcomeUser" style="margin-right:10px;color:#f2c76b;font-weight:bold"></span>
+<button onclick="openAuth('signup')" style="padding:10px;background:#f2c76b;font-weight:bold;border:0;border-radius:8px">Sign Up</button>
+<button onclick="openAuth('signin')" style="padding:10px;background:#1c2230;color:white;border:1px solid #333;border-radius:8px">Sign In</button>
+<button onclick="logout()" id="logoutBtn" style="display:none;padding:10px;background:#ff5555;color:white;border:0;border-radius:8px">Logout</button>
+</div>
+</div>
+
+<div id="authBox" style="display:none;background:#1c2230;padding:20px;border-radius:14px;margin:15px 0;border:2px solid #f2c76b">
+<h3 id="authTitle">Create Account</h3>
+
+<!-- SIGN UP / SIGN IN FORM -->
+<div id="mainAuth">
+<input id="authName" placeholder="Username / Full Name" style="width:100%;padding:11px;margin:5px 0;border-radius:8px;border:1px solid #333;background:#0b0d12;color:white">
+<input id="authEmail" placeholder="Email" style="width:100%;padding:11px;margin:5px 0;border-radius:8px;border:1px solid #333;background:#0b0d12;color:white">
+<input id="authPass" type="password" placeholder="Create Password" style="width:100%;padding:11px;margin:5px 0;border-radius:8px;border:1px solid #333;background:#0b0d12;color:white">
+<input id="authConfirm" type="password" placeholder="Confirm Password" style="width:100%;padding:11px;margin:5px 0;border-radius:8px;border:1px solid #333;background:#0b0d12;color:white">
+<button onclick="doAuth()" id="authBtn" style="padding:12px;background:#f2c76b;font-weight:bold;border:0;border-radius:8px;width:100%">Sign Up</button>
+<p id="forgotLink" style="text-align:right;font-size:13px;display:none"><a href="#" onclick="showForgot();return false" style="color:#f2c76b">Forgot Password?</a></p>
+<p id="authMsg" style="color:#ff7777"></p>
+<p style="font-size:13px;color:#9ba5b7" id="switchText">Already have account? <a href="#" onclick="openAuth('signin');return false" style="color:#f2c76b">Sign In</a></p>
+</div>
+
+<!-- FORGOT PASSWORD FORM -->
+<div id="forgotBox" style="display:none">
+<h3>Forgot Password?</h3>
+<p style="font-size:13px;color:#9ba5b7">Enter your email, we will send you a reset code.</p>
+<input id="forgotEmail" placeholder="Enter your email" style="width:100%;padding:11px;margin:5px 0;border-radius:8px;border:1px solid #333;background:#0b0d12;color:white">
+<button onclick="sendResetCode()" style="padding:12px;background:#f2c76b;font-weight:bold;border:0;border-radius:8px;width:100%">Send Reset Code</button>
+<div id="resetStep" style="display:none;margin-top:15px">
+<p style="color:#f2c76b;font-size:13px">DEMO: Code ni <b id="demoResetCode" style="color:white"></b> - kwa kweli itatumwa kwa email.</p>
+<input id="resetCode" placeholder="Enter Reset Code" style="width:100%;padding:11px;margin:5px 0;border-radius:8px;border:1px solid #333;background:#0b0d12;color:white">
+<input id="newPass" type="password" placeholder="New Password" style="width:100%;padding:11px;margin:5px 0;border-radius:8px;border:1px solid #333;background:#0b0d12;color:white">
+<input id="newConfirm" type="password" placeholder="Confirm New Password" style="width:100%;padding:11px;margin:5px 0;border-radius:8px;border:1px solid #333;background:#0b0d12;color:white">
+<button onclick="resetPassword()" style="padding:12px;background:#00c853;color:white;font-weight:bold;border:0;border-radius:8px;width:100%">Reset Password</button>
+</div>
+<p id="forgotMsg" style="color:#ff7777"></p>
+<p style="font-size:13px"><a href="#" onclick="backToLogin();return false" style="color:#f2c76b">← Back to Sign In</a></p>
+</div>
+</div>
+
+<h1>Karibu, <span id="heroName">Guest</span> 👑</h1>
+<p id="heroHint" style="color:#9ba5b7">Sign Up au Sign In ili uone jina lako hapa.</p>
+<p>Points: <b id="pts" style="color:#f2c76b;font-size:28px">0</b></p>
+<button onclick="bonus()" id="bonusBtn" style="padding:12px;background:#f2c76b;font-weight:bold;border:0;border-radius:10px">Claim daily bonus +100</button>
+<p id="status" style="color:#f2c76b"></p>
+
+<h2>Choose a challenge</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+<div style="background:#151923;padding:18px;border-radius:14px"><h3>🧠 Memory (50)</h3><button onclick="start('memory')" style="padding:10px;background:#1c2230;color:white;border:1px solid #333;border-radius:8px">Start</button></div>
+<div style="background:#151923;padding:18px;border-radius:14px"><h3>🔢 Quick Math</h3><button onclick="start('math')" style="padding:10px;background:#1c2230;color:white;border:1px solid #333;border-radius:8px">Start</button></div>
+<div style="background:#151923;padding:18px;border-radius:14px"><h3>🎯 Focus (50)</h3><button onclick="start('focus')" style="padding:10px;background:#1c2230;color:white;border:1px solid #333;border-radius:8px">Start</button></div>
+</div>
+<div style="margin-top:20px;background:#1c2230;padding:20px;border-radius:14px;border:2px solid #f2c76b">
+<h3 id="gTitle">👇 Bonyeza Start juu</h3><p id="gQ">Swali litaonekana hapa.</p>
+<input id="ans" placeholder="Andika jibu..." style="padding:12px;width:70%;border-radius:8px;border:1px solid #333">
+<button onclick="check()" style="padding:12px;background:#f2c76b;font-weight:bold;border:0;border-radius:8px">Submit</button><p id="msg"></p>
+</div>
+<p id="activity">No challenges completed yet.</p>
+
+<script>
+let pts=0, done=0, correct="", bonusDone=false, currentType="", alreadyCounted=false, authMode="signup", currentUser=null, resetCode="", resetEmail="";
+let memoryWords="BLUE STAR,RED MOON,GREEN TREE,BLACK CAT,GOLD FISH,PINK ROSE,WHITE LION,FAST CAR,BIG HOUSE,HAPPY DOG,BLUE SKY,RED ROSE,GOLDEN SUN,SILVER MOON,DARK NIGHT,BRIGHT LIGHT,COOL WATER,WARM SUN,HIGH MOUNTAIN,DEEP OCEAN,SMALL BIRD,BIG ELEPHANT,FAST TRAIN,SLOW TURTLE,SMART BOY,BRAVE GIRL,KIND HEART,STRONG MAN,GOOD FRIEND,TRUE LOVE,SWEET DREAM,LOUD MUSIC,QUIET ROOM,OPEN DOOR,CLOSED WINDOW,FRESH AIR,CLEAN WATER,HOT COFFEE,COLD JUICE,NEW PHONE,OLD BOOK,ROUND BALL,SHARP KNIFE,SOFT PILLOW,HARD ROCK,LONG ROAD,SHORT CUT,HIGH SCORE,TOP PLAYER".split(",");
+let focusWords="FOCUS,ARCADE,HAMPHREY,MEMORY,CHAMPION,KENYA,NAIROBI,FOOTBALL,COMPUTER,JAVASCRIPT,PLAYER,WINNER,LEADER,BRIGHT,STRONG,BRAVE,SMART,HAPPY,COURAGE,POWER,ENERGY,VICTORY,GLORY,SPIRIT,DREAM,HOPE,FAITH,PEACE,JOY,LOVE,FRIEND,FAMILY,SCHOOL,LEARN,STUDY,SCIENCE,HISTORY,MUSIC,DANCE,SPORT,HEALTH,WEALTH,FUTURE,SUCCESS,JOURNEY,ADVENTURE,MAGIC,MYSTERY,TREASURE".split(",");
+function update(){document.getElementById("pts").textContent=pts.toLocaleString();if(currentUser){currentUser.pts=pts;saveCurrentUser();}}
+function bonus(){if(!currentUser){document.getElementById("status").textContent="Sign Up / Sign In kwanza!";openAuth('signup');return;}if(bonusDone)return;pts+=100;bonusDone=true;document.getElementById("status").textContent="Bonus +100";document.getElementById("bonusBtn").textContent="Daily bonus claimed";update();}
+function loadNext(){alreadyCounted=false;document.getElementById("ans").value="";if(currentType==="math"){let a=Math.floor(Math.random()*12)+2;let b=Math.floor(Math.random()*12)+2;correct=String(a*b);document.getElementById("gTitle").textContent="🔢 Quick Math";document.getElementById("gQ").textContent="Quick Math: "+a+" x "+b+" = ?";}if(currentType==="memory"){let w=memoryWords[Math.floor(Math.random()*memoryWords.length)];correct=w;document.getElementById("gTitle").textContent="🧠 Memory";document.getElementById("gQ").textContent="Type exactly: "+w;}if(currentType==="focus"){let w=focusWords[Math.floor(Math.random()*focusWords.length)];correct=String(w.length);document.getElementById("gTitle").textContent="🎯 Focus";document.getElementById("gQ").textContent="How many letters in "+w+"?";}}
+function start(type){if(!currentUser){document.getElementById("msg").textContent="Sign Up / Sign In kwanza!";openAuth('signup');return;}currentType=type;loadNext();}
+function check(){let v=document.getElementById("ans").value.trim().toUpperCase();if(!currentUser){document.getElementById("msg").textContent="Sign Up / Sign In kwanza!";return;}if(currentType===""){document.getElementById("msg").textContent="Bonyeza Start kwanza!";return;}if(alreadyCounted){document.getElementById("msg").textContent="Tayari umeshajibu!";return;}if(v===""){document.getElementById("msg").textContent="Andika jibu kwanza!";return;}if(v===correct){pts+=50;done++;alreadyCounted=true;document.getElementById("msg").textContent="Correct! +50! Loading next...";document.getElementById("activity").textContent=done+" challenge(s) completed.";update();setTimeout(loadNext,1200);}else{document.getElementById("msg").textContent="Wrong, try again!";}}
+function openAuth(mode){
+  authMode=mode;
+  document.getElementById("authBox").style.display="block";
+  document.getElementById("mainAuth").style.display="block";
+  document.getElementById("forgotBox").style.display="none";
+  document.getElementById("authMsg").textContent="";
+  if(mode==="signup"){
+    document.getElementById("authTitle").textContent="Create Account";
+    document.getElementById("authBtn").textContent="Sign Up";
+    document.getElementById("authName").style.display="block";
+    document.getElementById("authConfirm").style.display="block";
+    document.getElementById("authPass").placeholder="Create Password";
+    document.getElementById("forgotLink").style.display="none";
+    document.getElementById("switchText").innerHTML='Already have account? <a href="#" onclick="openAuth(\'signin\');return false" style="color:#f2c76b">Sign In</a>';
+  } else {
+    document.getElementById("authTitle").textContent="Welcome Back - Sign In";
+    document.getElementById("authBtn").textContent="Sign In";
+    document.getElementById("authName").style.display="none";
+    document.getElementById("authConfirm").style.display="none";
+    document.getElementById("authPass").placeholder="Password";
+    document.getElementById("forgotLink").style.display="block";
+    document.getElementById("switchText").innerHTML='New here? <a href="#" onclick="openAuth(\'signup\');return false" style="color:#f2c76b">Sign Up</a>';
+  }
+  document.getElementById("authBox").scrollIntoView({behavior:'smooth'});
+}
+function getUsers(){try{return JSON.parse(localStorage.getItem("arcade_users")||"[]")}catch(e){return[]}}
+function saveUsers(u){localStorage.setItem("arcade_users",JSON.stringify(u));}
+function saveCurrentUser(){if(!currentUser)return;let users=getUsers();let i=users.findIndex(u=>u.email===currentUser.email);if(i>=0){users[i]=currentUser;saveUsers(users);}localStorage.setItem("arcade_current",JSON.stringify(currentUser));}
+function doAuth(){
+  let name=document.getElementById("authName").value.trim();
+  let email=document.getElementById("authEmail").value.trim().toLowerCase();
+  let pass=document.getElementById("authPass").value;
+  let confirm=document.getElementById("authConfirm").value;
+  document.getElementById("authMsg").textContent="";
+  if(!email||!pass){document.getElementById("authMsg").textContent="Fill email and password!";return;}
+  if(!email.includes("@")){document.getElementById("authMsg").textContent="Enter a valid email!";return;}
+  let users=getUsers();
+  if(authMode==="signup"){
+    if(!name){document.getElementById("authMsg").textContent="Enter your username!";return;}
+    if(pass.length<6){document.getElementById("authMsg").textContent="Password must be at least 6 characters!";return;}
+    if(pass!==confirm){document.getElementById("authMsg").textContent="❌ Passwords do NOT match! Check Create Password and Confirm Password.";return;}
+    if(users.find(u=>u.email===email)){document.getElementById("authMsg").textContent="Email already registered! Try Sign In.";return;}
+    let newUser={name:name,email:email,pass:pass,pts:1000};
+    users.push(newUser);saveUsers(users);setUser(newUser);
+  } else {
+    let found=users.find(u=>u.email===email&&u.pass===pass);
+    if(!found){document.getElementById("authMsg").textContent="Wrong email or password!";return;}
+    setUser(found);
+  }
+}
+function setUser(user){currentUser=user;pts=user.pts||1000;done=0;bonusDone=false;document.getElementById("welcomeUser").textContent="Hi, "+user.name;document.getElementById("heroName").textContent=user.name;document.getElementById("heroHint").textContent="Karibu tena, "+user.name+"!";document.getElementById("logoutBtn").style.display="inline-block";document.getElementById("authBox").style.display="none";document.getElementById("status").textContent="Logged in as "+user.name;update();}
+function logout(){currentUser=null;localStorage.removeItem("arcade_current");document.getElementById("welcomeUser").textContent="";document.getElementById("heroName").textContent="Guest";document.getElementById("heroHint").textContent="Sign Up au Sign In ili uone jina lako hapa.";document.getElementById("logoutBtn").style.display="none";pts=0;done=0;update();}
+function showForgot(){document.getElementById("mainAuth").style.display="none";document.getElementById("forgotBox").style.display="block";document.getElementById("authTitle").textContent="Forgot Password";document.getElementById("forgotMsg").textContent="";document.getElementById("resetStep").style.display="none";}
+function backToLogin(){openAuth('signin');}
+function sendResetCode(){
+  let email=document.getElementById("forgotEmail").value.trim().toLowerCase();
+  if(!email){document.getElementById("forgotMsg").textContent="Enter your email!";return;}
+  let users=getUsers();
+  let found=users.find(u=>u.email===email);
+  if(!found){document.getElementById("forgotMsg").textContent="No account found with that email!";return;}
+  resetCode=String(Math.floor(100000+Math.random()*900000));
+  resetEmail=email;
+  document.getElementById("resetStep").style.display="block";
+  document.getElementById("demoResetCode").textContent=resetCode;
+  document.getElementById("forgotMsg").textContent="Reset code sent! Check your email.";
+  document.getElementById("forgotMsg").style.color="#00e676";
+}
+function resetPassword(){
+  let code=document.getElementById("resetCode").value.trim();
+  let np=document.getElementById("newPass").value;
+  let nc=document.getElementById("newConfirm").value;
+  if(code!==resetCode){document.getElementById("forgotMsg").textContent="❌ Wrong reset code!";document.getElementById("forgotMsg").style.color="#ff7777";return;}
+  if(np.length<6){document.getElementById("forgotMsg").textContent="New password must be at least 6 characters!";return;}
+  if(np!==nc){document.getElementById("forgotMsg").textContent="❌ New passwords do NOT match!";return;}
+  let users=getUsers();let i=users.findIndex(u=>u.email===resetEmail);users[i].pass=np;saveUsers(users);
+  document.getElementById("forgotMsg").textContent="✅ Password reset successful! Now Sign In with new password.";
+  document.getElementById("forgotMsg").style.color="#00e676";
+  setTimeout(()=>{openAuth('signin');},1500);
+}
+let saved=localStorage.getItem("arcade_current");if(saved){try{setUser(JSON.parse(saved));}catch(e){}}
+</script>
+</body></html>
